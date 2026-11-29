@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bella Rose | اكتشف عطرك</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #d9a9b6;
+  --dark: #593e49;
+  --cream: #fbf6f1;
+  --beige: #eadbd1;
+  --white: #fffdfb;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+  min-height: 100vh;
+}
+header {
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eadbd1;
+}
+.logo { font-size: 25px; font-weight: 800; letter-spacing: 1px; }
+.logo span { color: var(--pink); }
+.header-note { font-size: 12px; color: #9c818b; }
+main {
+  max-width: 850px;
+  margin: 45px auto;
+  padding: 20px;
+}
+.card {
+  background: var(--white);
+  border: 1px solid #f0e4df;
+  border-radius: 24px;
+  padding: 48px 38px;
+  text-align: center;
+  box-shadow: 0 15px 45px #80616b0c;
+}
+.eyebrow {
+  color: #bd8798;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+h1 { font-size: clamp(28px, 5vw, 42px); line-height: 1.6; }
+.subtitle {
+  color: #987e86;
+  line-height: 2.2;
+  margin: 12px auto 28px;
+  max-width: 540px;
+  font-size: 14px;
+}
+.flower { font-size: 55px; margin-bottom: 15px; }
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  transition: .25s;
+}
+.primary {
+  background: var(--dark);
+  color: white;
+  padding: 13px 38px;
+  border-radius: 30px;
+  font-size: 14px;
+}
+.primary:hover { background: #87616f; transform: translateY(-2px); }
+.hidden { display: none !important; }
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  color: #a88c96;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+.progress {
+  height: 5px;
+  background: #f0e4df;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 35px;
+}
+.progress-bar {
+  height: 100%;
+  background: var(--pink);
+  width: 0%;
+  transition: .4s;
+}
+.question-title { font-size: 24px; margin-bottom: 8px; }
+.question-desc { font-size: 13px; color: #a48b93; margin-bottom: 28px; }
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+.option {
+  background: #fcf8f5;
+  border: 1px solid #efe2dc;
+  border-radius: 15px;
+  padding: 19px 12px;
+  color: var(--dark);
+  font-size: 14px;
+  min-height: 90px;
+}
+.option:hover, .option.selected {
+  border-color: var(--pink);
+  background: #fbf0f2;
+  transform: translateY(-2px);
+}
+.option .icon { display: block; font-size: 25px; margin-bottom: 7px; }
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+  align-items: center;
+}
+.back {
+  background: transparent;
+  color: #a88c96;
+  padding: 10px;
+}
+.result-icon { font-size: 60px; margin: 15px; }
+.result-name { color: #bd8798; font-size: 30px; margin: 10px; }
+.result-description { color: #907780; line-height: 2.2; font-size: 14px; max-width: 570px; margin: auto; }
+.result-box {
+  background: #fcf7f4;
+  border-radius: 18px;
+  padding: 20px;
+  margin: 25px 0;
+  text-align: right;
+}
+.result-box h3 { font-size: 16px; margin-bottom: 15px; }
+.bar-row { margin: 14px 0; }
+.bar-label { display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px; }
+.bar-bg { background:#eee3df; height:7px; border-radius:10px; overflow:hidden; }
+.bar-fill { height:100%; background:var(--pink); border-radius:10px; }
+.perfumes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 15px;
+}
+.perfume {
+  background: #fff;
+  border: 1px solid #eee2dc;
+  border-radius: 15px;
+  padding: 15px 8px;
+  font-size: 12px;
+}
+.perfume span { display:block; font-size:27px; margin-bottom:8px; }
+footer { text-align:center; color:#b39aa2; font-size:11px; padding:20px; }
+@media(max-width:600px) {
+  main { margin:20px auto; padding:12px; }
+  .card { padding:35px 19px; }
+  .options { grid-template-columns:1fr; }
+  .option { min-height:65px; padding:12px; }
+  .perfumes { grid-template-columns:1fr; }
+  header { padding:17px 5%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Bella <span>Rose</span></div>
+  <div class="header-note">عالم من الروائح يشبهك</div>
+</header>
+
+<main>
+
+<section id="welcome" class="card">
+  <div class="flower">🌷</div>
+  <div class="eyebrow">BELLA ROSE EXPERIENCE</div>
+  <h1>نقترب من ذوقك،<br>لنجد عطرك.</h1>
+  <p class="subtitle">
+    اكتشف عائلتك العطرية في رحلة قصيرة نتعرّف فيها على تفضيلاتك،
+    ونكشف لك الروائح التي تعبّر عن ذوقك، لنساعدك في العثور على عطرك الأقرب إليك.
+  </p>
+  <button class="primary" onclick="startQuiz()">اكتشف عائلتك العطرية ←</button>
+</section>
+
+<section id="quiz" class="card hidden">
+  <div class="progress-info">
+    <span id="questionNumber">السؤال 1 من 7</span>
+    <span id="percentage">14%</span>
+  </div>
+  <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+  <div class="eyebrow">اكتشف ذوقك العطري</div>
+  <h2 class="question-title" id="questionTitle"></h2>
+  <p class="question-desc" id="questionDesc"></p>
+  <div class="options" id="options"></div>
+  <div class="navigation">
+    <button class="back" onclick="previousQuestion()">← السابق</button>
+    <button class="primary" id="nextBtn" onclick="nextQuestion()" disabled style="opacity:.4">التالي ←</button>
+  </div>
+</section>
+
+<section id="result" class="card hidden">
+  <div class="eyebrow">YOUR FRAGRANCE PROFILE</div>
+  <div class="result-icon" id="resultIcon">🌸</div>
+  <h2>عائلتك العطرية الأقرب إليك</h2>
+  <div class="result-name" id="resultName"></div>
+  <p class="result-description" id="resultDescription"></p>
+
+  <div class="result-box">
+    <h3>خريطة ذوقك العطري</h3>
+    <div id="bars"></div>
+  </div>
+
+  <div class="result-box">
+    <h3>عطور قد تنال إعجابك</h3>
+    <div class="perfumes" id="perfumes"></div>
+  </div>
+
+  <p class="subtitle">كل عطر حكاية، وحكايتك تبدأ من هنا.</p>
+  <button class="primary" onclick="restartQuiz()">أعد اكتشاف ذوقك ↻</button>
+</section>
+
+</main>
+
+<footer>© 2026 Bella Rose — نقترب من ذوقك، لنجد عطرك.</footer>
+
+<script>
+const families = {
+  floral: {
+    name: "الزهرية",
+    icon: "🌸",
+    description: "تميل إلى الروائح الناعمة والأنيقة المستوحاة من الأزهار. عطورك تحمل إحساسًا بالرقة والأنوثة والانتعاش.",
+    perfumes: ["Miss Dior Blooming Bouquet", "Gucci Bloom", "Chloé Eau de Parfum"]
+  },
+  oriental: {
+    name: "الشرقية",
+    icon: "✨",
+    description: "تنجذب إلى الروائح العميقة والدافئة التي تترك حضورًا لا يُنسى، مثل العنبر والعود والتوابل.",
+    perfumes: ["Tom Ford Oud Wood", "YSL Black Opium", "MFK Baccarat Rouge 540"]
+  },
+  woody: {
+    name: "الخشبية",
+    icon: "🌳",
+    description: "ذوقك يميل إلى الروائح الراقية والعميقة المستوحاة من الأخشاب، مثل الصندل والأرز والفيتيفر.",
+    perfumes: ["Santal 33", "Terre d’Hermès", "Bleu de Chanel"]
+  },
+  citrus: {
+    name: "الحمضية",
+    icon: "🍋",
+    description: "تحب الروائح المشرقة والحيوية، وتجد جمالك في الحمضيات المنعشة مثل البرغموت والليمون والبرتقال.",
+    perfumes: ["Dior Homme Cologne", "Light Blue", "Aqua Allegoria Mandarine Basilic"]
+  },
+  fresh: {
+    name: "المنعشة",
+    icon: "💧",
+    description: "تفضل الروائح النظيفة والخفيفة التي تمنح إحساسًا بالانتعاش والنقاء، وكأنها نسمة هواء صباحية.",
+    perfumes: ["Acqua di Gio", "Versace Dylan Blue", "Chanel Chance Eau Fraîche"]
+  },
+  gourmand: {
+    name: "الحلوة",
+    icon: "🍦",
+    description: "تستهويك الروائح الدافئة والشهية، مثل الفانيلا والكراميل والشوكولاتة والمكونات السكرية.",
+    perfumes: ["Kayali Vanilla 28", "YSL Black Opium", "Burberry Goddess"]
+  },
+  aromatic: {
+    name: "العطرية",
+    icon: "🌿",
+    description: "تنجذب إلى الروائح العشبية المتوازنة، مثل اللافندر وإكليل الجبل والمريمية، بروح منعشة وأنيقة.",
+    perfumes: ["Dior Sauvage", "Azzaro Chrome", "Bleu de Chanel"]
+  }
+};
+
+const questions = [
+{
+ title:"كيف تحب أن يكون حضور عطرك؟",
+ desc:"تخيّل العطر الذي تريد أن يتذكرك الآخرون به.",
+ options:[
+  ["🌸","ناعم وأنيق","floral"],
+  ["🔥","قوي ولافت","oriental"],
+  ["🪵","هادئ وعميق","woody"],
+  ["💧","منعش وخفيف","fresh"]
+ ]
+},
+{
+ title:"أي الأجواء أقرب إلى ذوقك؟",
+ desc:"اختر الأجواء التي تشعر أنها تشبهك.",
+ options:[
+  ["🌷","حديقة مليئة بالأزهار","floral"],
+  ["🌙","مساء دافئ وفاخر","oriental"],
+  ["🌲","غابة وأخشاب طبيعية","woody"],
+  ["☀️","صباح مشرق ومليء بالحيوية","citrus"]
+ ]
+},
+{
+ title:"أي الروائح تجذبك أكثر؟",
+ desc:"اختر المكونات التي تحب شمّها.",
+ options:[
+  ["🌹","الورد والياسمين","floral"],
+  ["🍯","العنبر والفانيلا","oriental"],
+  ["🌳","الصندل والأرز","woody"],
+  ["🍋","الليمون والبرغموت","citrus"]
+ ]
+},
+{
+ title:"متى تفضل استخدام عطرك؟",
+ desc:"كل وقت له رائحة تناسبه.",
+ options:[
+  ["🌤️","خلال النهار والعمل","fresh"],
+  ["🌃","في المساء والمناسبات","oriental"],
+  ["🍃","في كل الأوقات","aromatic"],
+  ["🍰","في الأوقات الهادئة والمريحة","gourmand"]
+ ]
+},
+{
+ title:"أي وصف يعبّر عن ذوقك؟",
+ desc:"اختر الوصف الأقرب لشخصيتك العطرية.",
+ options:[
+  ["🤍","النظافة والبساطة","fresh"],
+  ["💎","الفخامة والتميز","oriental"],
+  ["🌿","الطبيعة والهدوء","aromatic"],
+  ["🍦","الدفء والحلاوة","gourmand"]
+ ]
+},
+{
+ title:"أي إحساس تحب أن يمنحك إياه عطرك؟",
+ desc:"العطر ليس رائحة فقط، بل إحساس.",
+ options:[
+  ["🌸","الرقة والجمال","floral"],
+  ["✨","الثقة والجاذبية","oriental"],
+  ["🌳","الثبات والاتزان","woody"],
+  ["🍋","الطاقة والانتعاش","citrus"]
+ ]
+},
+{
+ title:"لو اخترت عطرًا الآن، ماذا تختار؟",
+ desc:"اتبع إحساسك الأول.",
+ options:[
+  ["🌹","عطر زهري ناعم","floral"],
+  ["🪔","عطر شرقي دافئ","oriental"],
+  ["🪵","عطر خشبي راقٍ","woody"],
+  ["🍦","عطر حلو ودافئ","gourmand"],
+  ["🌊","عطر منعش ونظيف","fresh"],
+  ["🌿","عطر عشبي وأنيق","aromatic"]
+ ]
+}
+];
+
+let current = 0;
+let answers = Array(questions.length).fill(null);
+
+function startQuiz() {
+ document.getElementById("welcome").classList.add("hidden");
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("quiz").classList.remove("hidden");
+ current = 0;
+ renderQuestion();
+}
+
+function renderQuestion() {
+ const q = questions[current];
+ document.getElementById("questionTitle").textContent = q.title;
+ document.getElementById("questionDesc").textContent = q.desc;
+ document.getElementById("questionNumber").textContent = `السؤال ${current+1} من 7`;
+ document.getElementById("percentage").textContent = `${Math.round((current+1)/7*100)}%`;
+ document.getElementById("progressBar").style.width = `${(current+1)/7*100}%`;
+
+ const box = document.getElementById("options");
+ box.innerHTML = "";
+
+ q.options.forEach(option => {
+  const btn = document.createElement("button");
+  btn.className = "option";
+  if (answers[current] === option[2]) btn.classList.add("selected");
+  btn.innerHTML = `<span class="icon">${option[0]}</span>${option[1]}`;
+  btn.onclick = () => {
+   answers[current] = option[2];
+   renderQuestion();
+  };
+  box.appendChild(btn);
+ });
+
+ const next = document.getElementById("nextBtn");
+ next.disabled = !answers[current];
+ next.style.opacity = answers[current] ? "1" : ".4";
+ next.textContent = current === 6 ? "اكتشف نتيجتي ✨" : "التالي ←";
+}
+
+function nextQuestion() {
+ if (!answers[current]) return;
+ if (current < 6) {
+  current++;
+  renderQuestion();
+ } else {
+  showResult();
+ }
+}
+
+function previousQuestion() {
+ if (current > 0) {
+  current--;
+  renderQuestion();
+ } else {
+  document.getElementById("quiz").classList.add("hidden");
+  document.getElementById("welcome").classList.remove("hidden");
+ }
+}
+
+function showResult() {
+ document.getElementById("quiz").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+
+ const scores = {};
+ Object.keys(families).forEach(key => scores[key] = 0);
+ answers.forEach(answer => scores[answer]++);
+
+ const total = answers.length;
+ const ranked = Object.entries(scores).sort((a,b) => b[1]-a[1]);
+ const winner = ranked[0][0];
+ const family = families[winner];
+
+ document.getElementById("resultIcon").textContent = family.icon;
+ document.getElementById("resultName").textContent = family.name;
+ document.getElementById("resultDescription").textContent = family.description;
+
+ const bars = document.getElementById("bars");
+ bars.innerHTML = "";
+
+ ranked.forEach(([key,score]) => {
+  if (!score) return;
+  const percent = Math.round(score/total*100);
+  bars.innerHTML += `
+   <div class="bar-row">
+    <div class="bar-label">
+     <span>${families[key].name}</span>
+     <span>${percent}%</span>
+    </div>
+    <div class="bar-bg">
+     <div class="bar-fill" style="width:${percent}%"></div>
+    </div>
+   </div>`;
+ });
+
+ const perfumes = document.getElementById("perfumes");
+ perfumes.innerHTML = "";
+ family.perfumes.forEach(name => {
+  perfumes.innerHTML += `
+   <div class="perfume">
+    <span>🧴</span>${name}
+   </div>`;
+ });
+}
+
+function restartQuiz() {
+ answers = Array(questions.length).fill(null);
+ startQuiz();
+}
+</script>
+</body>
+</html>
